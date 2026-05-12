@@ -1,0 +1,67 @@
+/* RESI — Reservoir Intelligence — Industrial Dark Theme */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-void: #040609;
+  --bg-deep: #080c14;
+  --bg-surface: #0d1420;
+  --bg-raised: #111926;
+  --bg-card: #141e2e;
+  --border: rgba(0, 200, 255, 0.12);
+  --border-bright: rgba(0, 200, 255, 0.35);
+  --cyan: #00c8ff;
+  --cyan-dim: rgba(0, 200, 255, 0.6);
+  --gold: #f5a623;
+  --gold-dim: rgba(245, 166, 35, 0.7);
+  --green: #00e676;
+  --red: #ff4757;
+  --amber: #ffa502;
+  --purple: #a78bfa;
+  --text-primary: #e8f4f8;
+  --text-secondary: #8ba8be;
+  --text-muted: #4a6278;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --glow-cyan: 0 0 20px rgba(0, 200, 255, 0.3);
+  --glow-gold: 0 0 20px rgba(245, 166, 35, 0.3);
+}
+
+html, body { 
+  background: var(--bg-void); 
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* Selection */
+::selection { background: rgba(0, 200, 255, 0.2); color: var(--cyan); }
+
+/* Animations */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; } 50% { opacity: 0; }
+}
+
+.fade-in { animation: fadeInUp 0.4s ease forwards; }
+.blink { animation: blink 1s step-end infinite; }
+.pulse { animation: pulse-glow 2s ease-in-out infinite; }
